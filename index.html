@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check your files</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.0630fe172f.css">
+<script type="module" src="app.e81d35f8f8.js"></script>
+<script type="application/json" id="precheck-stamp">{"rev":"D","rev_date":"2026-12-27","checks_date":"Dec 27, 2026","approved":false,"version":"2027.1.0","build":"bd2a1043a00c9d22f4e85dc795cd2848d6723d0a7f5830b8f8f682691998397a","runtime":{"pyodide":"314.0.7","python":"3.14.2","pypdf":"6.21.4","numpy":"2.4.6"},"assets":{"worker":"worker.00e8665e43.js","assignments":"assignments.d372c978d4.json","engine":"engine/24547be11c.zip","pyodide":"py/314.0.7/","pypdf":"wheels/33e4fb41ca/pypdf-6.21.4-py3-none-any.whl","pypdf_sha256":"33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c","numpy":"py/314.0.7/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl","numpy_sha256":"a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf","figures":"fig/"},"author":"Andrew Hofmann","email":"ahofmann@sdccd.edu"}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="frame header-inner">
+    <div class="brand">
+      <span class="course">ENGE 151</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <h1>Check your files</h1>
+    </div>
+    
+    <a class="header-link" id="howto-link" target="_blank" rel="noopener noreferrer" hidden>How to submit your work<svg class="ext-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+</header>
+
+<main class="frame" id="main">
+  <div class="banners" id="banners" hidden></div>
+  <div class="workspace">
+    <div class="col">
+      <section class="step" id="step-1" aria-labelledby="h-step-1">
+        <div class="step-head">
+          <span class="step-num" data-n="1" aria-hidden="true"></span>
+          <h2 id="h-step-1"><span class="sr-only">Step 1: </span><label for="assignment">Pick the assignment</label><span class="sr-only step-state"></span></h2>
+        </div>
+        <div class="step-body">
+          <div class="select-wrap">
+            <select id="assignment" class="select is-empty"><option value="" id="opt-placeholder" disabled selected>Choose your assignment</option></select>
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg>
+          </div>
+          <div id="items"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step-2" aria-labelledby="h-step-2">
+        <div class="step-head">
+          <span class="step-num" data-n="2" aria-hidden="true"></span>
+          <h2 id="h-step-2"><span class="sr-only">Step 2: </span>Add your files<span class="sr-only step-state"></span></h2>
+        </div>
+        <div class="step-body">
+          <div class="dz-wrap">
+            <div class="dropzone" id="dropzone">
+              <svg class="ico dz-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v6M9 14.5h6"/></svg>
+              <p class="dz-title" id="dz-title">Drop files here</p>
+              <button type="button" class="btn btn-primary" id="choose-files" data-action="choose">Choose files</button>
+              <p class="dz-hint" id="dz-hint"></p>
+              <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.zip,.7z,.sldprt,.sldasm,.slddrw" aria-label="Choose files" tabindex="-1" hidden>
+            </div>
+            
+            <a class="skip-link" href="#h-results" data-jump>Jump to the result</a>
+          </div>
+          <div class="jump-strip" id="jump-strip" hidden></div>
+          <div id="files" hidden></div>
+          <p class="privacy"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span>Your files stay on your computer.</span></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="step is-quiet" id="step-3" aria-labelledby="h-results" data-state="loading" data-run="0">
+        <div class="step-head">
+          <span class="step-num" data-n="3" aria-hidden="true"></span>
+          <h2 class="h-results" id="h-results" tabindex="-1"><span class="sr-only">Step 3: </span>See the result<span class="sr-only step-state"></span></h2>
+        </div>
+        <div class="step-body" id="results"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="frame">
+    <p class="foot-line" id="foot-line"><span class="foot-seg">Rev D <span class="foot-sep" aria-hidden="true">·</span></span> <span class="foot-seg">Checks updated Dec 27, 2026 <span class="foot-sep" aria-hidden="true">·</span></span> <span class="foot-seg">© 2026 Andrew Hofmann <span class="foot-sep" aria-hidden="true">·</span></span> <span class="foot-seg">For ENGE 151 students only <span class="foot-sep" aria-hidden="true">·</span></span> <button type="button" class="about-btn" id="about-btn" data-action="about" aria-expanded="false" aria-controls="about">About this page<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button></p>
+    <div class="about" id="about" role="region" aria-labelledby="about-h" hidden>
+      <h2 class="sr-only" id="about-h">About this page</h2>
+      <p>Made by Andrew Hofmann, ENGE 151 instructor, San Diego Mesa College.</p>
+      <p>For ENGE 151 students, for use in this class only. It checks your files; it doesn't submit or judge your work. Your instructor reviews what you submit in Canvas. Provided as is, without warranty: a file with no notes can still need changes.</p>
+      <p>This page isn't affiliated with or endorsed by Dassault Systèmes or Instructure.</p>
+      <h3>Privacy</h3>
+      <p>Your files never leave your computer; the page reads them in your browser. No cookies, no analytics, nothing saved. GitHub, the host, logs your IP address and sees your browser, the assignment you opened and when you check files, never what's in them.</p>
+      <table class="rev-table" id="about-revisions"><caption>Revision history</caption><thead><tr><th scope="col" class="c-rev">REV</th><th scope="col" class="c-date">DATE</th><th scope="col">DESCRIPTION</th><th scope="col" class="c-appr">APPROVED</th></tr></thead><tbody><tr><td>A</td><td>2026-10-30</td><td>First version: a two-column page. Replaced by Rev B.</td><td>—</td></tr><tr><td>B</td><td>2026-10-30</td><td>Simpler page: three numbered steps and fewer words.</td><td>AH</td></tr><tr><td>C</td><td>2026-10-30</td><td>Adds the Rev, credit, notices and About this page, plus fixes.</td><td>Pending</td></tr><tr><td>D</td><td>2026-12-27</td><td>Spring 2027 preview: file, part, assembly and drawing checks</td><td>Pending</td></tr></tbody></table>
+      <h3>Build details</h3>
+      <dl class="build"><dt>Rev</dt><dd>D</dd><dt>Date</dt><dd>Dec 27, 2026</dd><dt>Checks version</dt><dd>2027.1.0</dd><dt>Build</dt><dd>bd2a1043</dd><dt>Runs on</dt><dd>Pyodide 314.0.7 (Python 3.14.2)</dd><dt>Libraries</dt><dd>pypdf 6.21.4, NumPy 2.4.6</dd><dt>Live settings</dt><dd>None</dd></dl>
+      <h3>Trademarks</h3>
+      <p id="about-trademarks">SOLIDWORKS is a trademark or registered trademark of Dassault Systèmes or its subsidiaries in the US and/or other countries. Canvas is a registered trademark of Instructure, Inc.</p>
+      <h3>Open source</h3>
+      
+      <p id="about-open-source">Pyodide (MPL-2.0), Python (PSF-2.0), pypdf (BSD-3-Clause), NumPy (BSD-3-Clause). Licences and source: <a href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer"><span class="fn" translate="no">THIRD-PARTY-NOTICES.txt</span><svg class="ext-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg><span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      
+      <p>Exercise numbers, names and the pictures in step 1 come from the course textbook, SOLIDWORKS 2026 with Videos for Designers. No other pages or files from it are here.</p>
+      <p>Questions, or something doesn't work for you? E-mail <a href="mailto:ahofmann@sdccd.edu?subject=Pre-check%20Rev%20D" translate="no">ahofmann@sdccd.edu</a> with Rev&nbsp;D.</p>
+      <p>© 2026 Andrew Hofmann. All rights reserved.</p>
+    </div>
+    <p class="foot-legal" id="foot-legal">This unofficial website or page is maintained and owned by Andrew Hofmann. Content provided does not reflect the views or opinions of the San Diego Community College District, San Diego Mesa College. Comments about the content on this site should be directed to the website owner at: <a href="mailto:ahofmann@sdccd.edu?subject=Pre-check%20Rev%20D" translate="no">ahofmann@sdccd.edu</a>.</p>
+  </div>
+</footer>
+
+<div class="drop-overlay" id="drop-overlay" aria-hidden="true" hidden>
+  <div class="drop-overlay-frame">
+    <svg class="ico" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v6M9 14.5h6"/></svg>
+    <p class="ov-title">Drop to check these files</p>
+    <p class="ov-sub">They stay on your computer.</p>
+  </div>
+</div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
